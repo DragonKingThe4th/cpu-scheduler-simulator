@@ -1,6 +1,6 @@
 # CPU Scheduling Simulator
 
-A modular Python desktop application built with **Tkinter** and **Matplotlib** for simulating and comparing classic Operating System CPU scheduling algorithms. Designed as a mini project for the **Process Management / CPU Scheduling** unit in an Operating Systems course.
+A modular Operating Systems mini project for simulating and comparing classic CPU scheduling algorithms, featuring both a **Python Tkinter + Matplotlib desktop app** and a **production-ready Web UI (`index.html`)** with Python API connectivity and a built-in **browser backup simulation engine**. Designed for the **Process Management / CPU Scheduling** unit.
 
 ---
 
@@ -21,6 +21,9 @@ A modular Python desktop application built with **Tkinter** and **Matplotlib** f
   - Overall **Average WT**, **Average TAT**, **Average RT**, **CPU Utilization (%)**, and **Throughput**.
 - **Compare All Mode**: Runs all 6 algorithms on the same input, plots a grouped bar chart of **Avg WT** vs **Avg TAT**, and highlights the best-performing algorithm.
 - **Utilities**: **Load Sample Data** (textbook example), **Clear**, and **Export Results to CSV**.
+- **Web UI (`index.html`) + Backup Simulations**:
+  - Works out-of-the-box statically (e.g., on GitHub Pages or `file://`) using the built-in browser JS backup simulation engine, or connects automatically to `server.py` (`/api/health`, `/api/run`, `/api/compare`) powered by `scheduler.py`.
+  - Includes preset backup scenarios and local snapshot save/restore via `localStorage`.
 
 ---
 
@@ -28,13 +31,16 @@ A modular Python desktop application built with **Tkinter** and **Matplotlib** f
 
 ```text
 cpu-scheduler-simulator/
+├── index.html             # Web UI (SVG Gantt/comparison charts + backup JS engine)
+├── server.py              # Standard-library HTTP server connecting Web UI to scheduler.py
 ├── main.py                # Starts the Tkinter GUI
 ├── process.py             # Process dataclass and input validation
 ├── scheduler.py           # All 6 scheduling algorithms and metric calculations
 ├── gantt.py               # Matplotlib Gantt and comparison bar chart builders
 ├── gui.py                 # Tkinter user interface
 ├── tests/
-│   └── test_scheduler.py  # Unit tests for all algorithms and edge cases
+│   ├── test_scheduler.py  # Unit tests for all algorithms and edge cases
+│   └── test_server.py     # Integration tests for server.py API endpoints
 ├── requirements.txt       # Project dependencies (matplotlib)
 └── README.md              # Documentation and Viva Q&A
 ```
@@ -64,11 +70,16 @@ cpu-scheduler-simulator/
    ```bash
    pip install -r requirements.txt
    ```
-4. Run the application:
+4. **Run the Desktop GUI**:
    ```bash
    python main.py
    ```
-5. Run the unit tests:
+5. **Run the Web UI with Python API backend** (or open `index.html` directly / host on GitHub Pages for offline backup mode):
+   ```bash
+   python server.py
+   # Open http://127.0.0.1:8000 in your browser
+   ```
+6. **Run the unit & server tests**:
    ```bash
    python -m unittest discover -s tests -v
    ```
